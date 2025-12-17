@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная страница</title>
+    <style>
+        * {
+            margin: 0 auto;
+
+        }
+
+        header {
+            width: 100%;
+            display: flex;
+            height: 140px;
+            align-items: center;
+            background-color: rgb(139, 70, 70);
+        }
+
+        header>form>button {
+            height: 40px;
+            border-radius: 6px;
+            background-color: rgb(115, 178, 180);
+            color: rgb(255, 255, 255);
+            border: none;
+            font-size: 20px;
+            padding: 10px;
+            transition: all 0.3s;
+        }
+
+        header>form>button:hover {
+            transform: scale(1.1);
+            height: 40px;
+            border-radius: 6px;
+            background-color: rgb(80, 130, 133);
+            color: rgb(255, 255, 255);
+            border: none;
+            font-size: 20px;
+            padding: 10px;
+        }
+
+        main {
+            background-color: rgb(87, 37, 37);
+            color: white;
+            min-height: 81vh;
+            height: fit-content;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            padding-top: 50px;
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            font-size: 40px;
+            width: 100%;
+        }
+
+        .posts {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 80%;
+        }
+
+        .post {
+            display: flex;
+            flex-direction: row-reverse;
+            border-bottom: 5px solid black;
+            padding-bottom: 10px;
+            width: 100%;
+
+        }
+
+        .posts p {
+            color: rgb(197, 180, 212);
+        }
+
+        .post>.up {
+            font-size: 14px;
+            width: 100%;
+            color: rgb(197, 180, 212);
+        }
+
+        .post>.down {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <form action="/createAccount" method="get"><button>Регистрация</button></form>
+        <form action="/authorization" method="get"><button>Авторизация</button></form>
+        <form action="/createPost" method="get"><button>Создать пост</button></form>
+        <form action="/profile" method="get"><button>Создать пост</button></form>
+    </header>
+
+    <main>
+        <h1>Главная страница</h1>
+        <h2>Посты</h2>
+        <div class="posts">
+            <% if (send.status==400) { %>
+                <p>
+                    <%= send.text %>
+                </p>
+                <% } else { %>
+                    <% send.posts.forEach(function(post) { %>
+                        <div class="post">
+                            <div class="up">
+                                <img src=<%= post.user.avatarUrl %> alt="">
+                                <h3>
+                                    <%= post.user && post.user.nickname ? post.user.nickname : 'Неизвестный автор' %>
+                                </h3>
+                                <p>
+                                    <%= post.createdAt %>
+                                </p>
+                            </div>
+                            <div class="down">
+                                <h3>
+                                    <%= post.title %>
+                                </h3>
+                                <p>
+                                    > <%= post.text %>
+                                </p>
+                            </div>
+                        </div>
+                        <% }); %>
+                            <% } %>
+        </div>
+    </main>
+
+</body>
+
+</html>

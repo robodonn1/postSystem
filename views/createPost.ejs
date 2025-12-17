@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создать пост</title>
+    <style>
+        *{
+    margin: 0 auto;
+
+}
+
+
+body{
+    background-color: rgb(87, 37, 37);
+    color: white;
+
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-size: 40px;
+    width: 100%;
+    justify-content: center;
+}
+
+form{
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+form input{
+    height: 30px;
+    width: 500px;
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+ button{
+    height: 30px;
+    width: 500px;
+    background-color: rgb(125, 95, 160);
+    color: white;
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-size: 20px;
+    border: none;
+    transition: all 0.3s;
+margin-bottom: 40px;
+}
+button:hover{
+    height: 30px;
+    width: 500px;
+    background-color: rgb(101, 77, 128);
+    color: white;
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-size: 20px;
+    border: none;
+    transition: all 0.3s;
+margin-bottom: 40px;
+}
+
+form button{
+    height: 30px;
+    width: 500px;
+    background-color: cadetblue;
+    color: white;
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-size: 20px;
+    border: none;
+    transition: all 0.3s;
+}
+form button:hover{
+    height: 30px;
+    width: 500px;
+    background-color: rgb(56, 92, 94);
+    color: rgb(75, 243, 83);
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-size: 20px;
+    border: none;
+}
+</style>
+</head>
+<body>
+    <button onclick="window.location.href=`/`">На домашую</button>
+    
+    <form action="/api/post/create" method="post">
+        <input type="text" name="title" id="" placeholder="Заголовок">
+        <input type="text" name="text" id="" placeholder="Текст поста">
+        <button type="submit">Создать</button>
+    </form>
+
+</body>
+</html>

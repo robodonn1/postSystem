@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Провиль</title>
+</head>
+
+<body>
+    <button onclick="window.location.href=`/`">На домашую</button>
+
+    <main>
+        <div id="info">
+            <p id="name"></p>
+            <p id="nickname"></p>
+            <p id="email"></p>
+            <img id="image" src="" alt="">
+        </div>
+        <form id="change" style="display: none;" action="/api/user/changeProfile" method="post" enctype="multipart/form-data">
+            <input type="email" name="email" placeholder="Email">
+            <input type="password" name="password" placeholder="Пароль">
+            <input type="text" name="name" placeholder="Имя">
+            <input type="text" name="nickname" placeholder="Никнейм">
+            <input type="file" name="filedata">
+            <button type="submit">Обновить профиль</button>
+        </form>
+        <button id="changeBtn">Изменить профиль</button>
+    </main>
+
+    <script>
+        const getUser = async () => {
+            const res = await fetch('http://localhost:3000/api/user/getUser');
+            const data = await res.json();
+
+            console.log(data.user);
+
+            document.getElementById('name').textContent = data.user.name;
+            document.getElementById('nickname').textContent = data.user.nickname;
+            document.getElementById('email').textContent = data.user.email;
+            document.getElementById('image').src = data.user.avatarUrl;
+        }
+
+        getUser();
+
+        document.getElementById('changeBtn').addEventListener('click', () => {
+            document.getElementById('info').style.display = 'none';
+            document.getElementById('changeBtn').style.display = 'none';
+            document.getElementById('change').style.display = 'flex';
+        });
+    </script>
+</body>
+
+</html>

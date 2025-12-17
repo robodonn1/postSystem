@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Авторизация</title>
+    <style>
+                *{
+            margin: 0 auto;
+
+        }
+
+
+        main{
+            background-color: rgb(87, 37, 37);
+            color: white;
+    
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+
+            font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            font-size: 40px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        form{
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+        form input{
+            height: 30px;
+            width: 500px;
+            font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+        }
+
+    
+        form button{
+            height: 30px;
+            width: 500px;
+            background-color: cadetblue;
+            color: white;
+            font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            font-size: 20px;
+            border: none;
+            transition: all 0.3s;
+        }
+        form button:hover{
+            height: 30px;
+            width: 500px;
+            background-color: rgb(56, 92, 94);
+            color: rgb(75, 243, 83);
+            font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            font-size: 20px;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <button onclick="window.location.href=`/`">На домашую</button>
+
+    <main>
+        <form action="/api/user/authorization" method="post">
+            <input type="text" name="email" id="" placeholder="Почта">
+            <input type="text" name="password" id="" placeholder="Пароль">
+            <button type="submit">Войти</button>
+        </form>
+    </main>
+
+</body>
+</html>
