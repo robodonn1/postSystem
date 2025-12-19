@@ -9,13 +9,8 @@ const storageConfid = multer.diskStorage({
         cb(null, "userAvatars");
     },
     filename: (req, file, cb) => {
-        // Правильный вариант 1: просто имя файла с временной меткой
         const uniqueName = Date.now() + '-' + file.originalname;
         cb(null, uniqueName);
-
-        // Или вариант 2: расширение сохраняется
-        // const uniqueName = Date.now() + '-' + Math.round(Math.random() * 1E9) + path.extname(file.originalname);
-        // cb(null, uniqueName);
     }
 });
 

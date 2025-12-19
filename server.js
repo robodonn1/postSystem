@@ -8,6 +8,7 @@ const postRouter = require('./routes/post');
 const sequelize = require('./models');
 const Users = require('./models/user');
 const Posts = require('./models/posts');
+const { requireAdmin, requireUser, requireAccount } = require('./controllers/userController');
 
 const PORT = 3000;
 const app = express();
@@ -66,8 +67,16 @@ app.get('/createAccount', (req, res) => {
     res.render('reg')
 })
 
-app.get('/profile', (req, res) => {
+app.get('/profile', requireAccount, (req, res) => {
     res.render('profile')
+})
+
+app.get('/adminPanel', requireAdmin, (req, res) => {
+    res.render('adminPanel');
+})
+
+app.get('/userPanel', requireUser, (req, res) => {
+    res.render('userPanel');
 })
 
 app.listen(PORT, async () => {

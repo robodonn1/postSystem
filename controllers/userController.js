@@ -9,6 +9,20 @@ const requireAccount = async (req, res, next) => {
     next();
 }
 
+const requireAdmin = async (req, res, next) => {
+    if (req.session.user.role != "администратор") {
+        return res.status(401).json({ error: 'Нет доступа' });
+    }
+    next();
+}
+
+const requireUser = async (req, res, next) => {
+    if (req.session.user.role != "пользователь") {
+        return res.status(401).json({ error: 'Нет доступа' });
+    }
+    next();
+}
+
 class UserController {
     async createAccount(req, res) {
         try {
@@ -74,7 +88,6 @@ class UserController {
                 email: existUser.email,
             }
 
-            // ОТПРАВЛЯЕМ ОТВЕТ!
             return res.json({
                 success: true,
                 user: {
@@ -104,8 +117,6 @@ class UserController {
                     return res.status(500).json({ error: 'Ошибка при выходе из аккаунта' });
                 }
 
-                // Очищаем cookie
-                res.clearCookie('connect.sid');
                 return res.json({ success: true, message: 'Вы вышли из аккаунта' });
             });
         } catch (e) {
@@ -128,13 +139,11 @@ class UserController {
 
             await existUser.destroy();
 
-            // Уничтожаем сессию
             req.session.destroy((err) => {
                 if (err) {
                     console.error('Ошибка при уничтожении сессии:', err);
                     return res.status(500).json({ error: 'Ошибка при удалении аккаунта' });
                 }
-                res.clearCookie('connect.sid');
                 return res.json({ success: true, message: 'Аккаунт удален' });
             });
         } catch (e) {
@@ -161,7 +170,6 @@ class UserController {
                 return res.status(404).json({ error: "Пользователя не существует" });
             }
 
-            // Подготовьте данные для обновления
             const updateData = {
                 email: email || existUser.email,
                 password: password || existUser.password,
@@ -169,7 +177,6 @@ class UserController {
                 nickname: nickname || existUser.nickname,
             };
 
-            // Проверьте, загружен ли файл
             if (avatarImg) {
                 updateData.avatarUrl = `api/user/userAvatars/${avatarImg.filename}`;
             }
@@ -194,7 +201,7 @@ class UserController {
 
         } catch (e) {
             console.error('Ошибка в changeUser:', e);
-            return res.status(500).json({ error: e.message }); // e.messege → e.message
+            return res.status(500).json({ error: e.message });
         }
     }
 
@@ -206,7 +213,6 @@ class UserController {
                 return res.status(401).json({ error: 'Войдите в аккаунт' });
             }
 
-            // Получаем полные данные пользователя из БД
             const userFromDb = await Users.findOne({
                 where: { email: curUser.email }
             });
@@ -236,4 +242,4 @@ class UserController {
     }
 }
 
-module.exports = { userController: new UserController(), requireAccount };
+module.exports = { userController: new UserController(), requireAccount, requireAdmin, requireUser };

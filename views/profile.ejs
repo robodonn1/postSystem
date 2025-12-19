@@ -5,6 +5,92 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Провиль</title>
+    <style>
+        * {
+            font-family: 'Courier New', Courier, monospace;
+            transition: all 0.2s;
+        }
+
+        body {
+            background-color: darkgray;
+            align-items: center;
+        }
+
+        body>button {
+            color: rgb(255, 250, 246);
+            background-color: rgb(63, 49, 88);
+            height: 100px;
+            width: 100%;
+        }
+
+        body>button:hover {
+            background-color: rgb(110, 87, 150);
+        }
+
+        main {
+            background-color: rgb(204, 198, 206);
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            justify-content: center;
+            gap: 100px;
+            height: 100vh;
+        }
+
+        .vf {
+            font-size: 25px;
+
+            color: brown;
+
+        }
+
+        .vf p {
+            border-bottom: 1px rgb(218, 38, 38) solid;
+            
+        }
+
+        .vf p:hover {
+            border-bottom: 1px rgb(218, 38, 38) solid;
+            color: rgb(70, 18, 167);
+        }
+
+        #info {
+            display: flex;
+            gap: 100px;
+
+        }
+
+        #image {
+            width: 700px;
+            overflow: hidden;
+            border-radius: 0% 10% 10% 0;
+            border: firebrick 1px solid;
+        }
+
+        #changeBtn {
+            color: rgb(255, 250, 246);
+            background-color: rgb(115, 77, 182);
+            height: 40px;
+            width: 300px;
+        }
+
+        form{
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        input{
+            width:  600px;
+            height: 60px;
+        }
+        form>button{
+            width: 600px;
+            height: 60px;
+            color: rgb(255, 250, 246);
+            background-color: rgb(115, 77, 182);
+        
+        }
+    </style>
 </head>
 
 <body>
@@ -12,12 +98,16 @@
 
     <main>
         <div id="info">
-            <p id="name"></p>
-            <p id="nickname"></p>
-            <p id="email"></p>
+            <div class="vf">
+                <p id="name"></p>
+                <p id="nickname"></p>
+                <p id="email"></p>
+            </div>
+
             <img id="image" src="" alt="">
         </div>
-        <form id="change" style="display: none;" action="/api/user/changeProfile" method="post" enctype="multipart/form-data">
+        <form id="change" style="display: none;" action="/api/user/changeProfile" method="post"
+            enctype="multipart/form-data">
             <input type="email" name="email" placeholder="Email">
             <input type="password" name="password" placeholder="Пароль">
             <input type="text" name="name" placeholder="Имя">

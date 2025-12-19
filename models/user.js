@@ -11,6 +11,7 @@ const Users = sequelize.define(
         email: { type: DataTypes.STRING, allowNull: false },
         password: { type: DataTypes.STRING, allowNull: false },
         avatarUrl: { type: DataTypes.STRING, allowNull: false },
+        role: { type: DataTypes.ENUM("администратор", "пользователь"), allowNull: false, defaultValue: "пользователь" }
     }
 )
 
